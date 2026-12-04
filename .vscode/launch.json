@@ -8,7 +8,7 @@
             "type": "chrome",
             "request": "launch",
             "name": "Launch Chrome against localhost",
-            "file": "${workspaceFolder}/Unidad3 Ej/EJ5/index.html"
+            "file": "${workspaceFolder}/Unidad4 Ej/EJ2/index.html"
         }
     ]
 }

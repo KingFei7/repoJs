@@ -3,8 +3,106 @@
 window.onload = principal;
 
 function principal() {
-    
+    document.getElementById("btnGenerar").onclick = iniciar;
 }
 
-const asignaturas = []
-const nombres = []
+const asignaturas = [
+    "Matemáticas",
+    "Lengua",
+    "Inglés",
+    "Física",
+    "Música"
+]
+const nombres = [
+    "Carlos", "Iker", "Alex", "Benito", "Chris",
+    "Ryan", "Maya", "Fei", "Gabriel", "Makoto"
+]
+
+function generarNota(){
+
+    return Math.round(Math.random() * 100) /10;
+
+}
+
+function generarAlumnos() {
+    const resultado = []
+    for (let fila = 0; fila < nombres.length; fila++) {
+        const notas = [];
+        for (let col = 0; col < asignaturas.length; col++){
+            notas.push(generarNota());
+        }
+        resultado.push([nombres[fila], notas]);
+    }
+    return resultado;
+}
+let alumnos = []
+function iniciar() {
+    alumnos = generarAlumnos();
+    console.table(alumnos);
+    
+    mostrarTabla();
+    mostrarAprobados();
+}
+
+function calcularMedia(notas) {
+    let suma = 0;
+    for (let i = 0; i < notas.length; i++) {
+        suma += notas[i]
+    }
+    return suma / notas.length;
+}
+
+function mostrarTabla() {
+    let html = '<table border="1">';
+    html += "<tr>";
+    html += "<th>Alumno</th>";
+    for (let col = 0; col < asignaturas.length; col++) {
+        html += "<th>" + asignaturas[col] + "</th>";
+    }
+    html += "<th>Media</th>";
+    html += "</tr>"; 
+    for (let fila = 0; fila < alumnos.length ; fila++) {
+        html += "<tr>";
+        html += "<th>"+alumnos[fila][0]+"</th>";
+        for (let col = 0; col < alumnos[fila][1].length; col++) {
+            html += "<td>"+alumnos[fila][1][col].toFixed(1)+"</td>"
+        }
+        let media = calcularMedia(alumnos[fila][1]).toFixed(1);
+        html += "<td>"+media+"</td>";
+        html += "</tr>";
+    }
+
+    html += "</table>"
+    document.getElementById("tablaCalificaciones").innerHTML = html;
+}
+
+function mostrarAprobados() {
+    let aprobado = true;
+    let aprobados = ""
+    for (let fila = 0; fila < alumnos.length; fila++) {
+        aprobado = true;
+        for (let col = 0; col < alumnos[fila][1].length; col++) {
+            if (alumnos[fila][1][col] < 5) {
+                aprobado = false
+                break;
+            }
+        }
+        if (aprobado === true) {
+            aprobados += alumnos[fila][0]+", ";
+        }
+    }
+    if (aprobados === "") {
+        document.getElementById('aprobados').textContent = "No ha aprobado nadie"
+    } else {
+        aprobados = aprobados.substring(0, aprobados.length - 2);
+        document.getElementById('aprobados').textContent = "Ha(n) aprobado: " + aprobados;
+    }
+}
+
+function mostrarSuspensas () {
+    const suspendidas = [];
+    let html = "";
+    for (let fila = 0; fila < alumnos.length; fila++) {
+        html = "<h2>"+alumnos[fila][0]+"</h2>"
+    }
+}
