@@ -92,17 +92,57 @@ function mostrarAprobados() {
         }
     }
     if (aprobados === "") {
+        //Lo he hecho de otra forma para no hacerlo todo igual
         document.getElementById('aprobados').textContent = "No ha aprobado nadie"
     } else {
+        //Elimina la coma del ultimo alumno de la cadena
         aprobados = aprobados.substring(0, aprobados.length - 2);
         document.getElementById('aprobados').textContent = "Ha(n) aprobado: " + aprobados;
     }
 }
 
-function mostrarSuspensas () {
-    const suspendidas = [];
+function obtenerSuspensos(notas) {
+    const suspensos = []
+    for (let col = 0; col < notas.length; col++) {
+        if (notas[col] < 5) {
+            suspensos.push(asignaturas[col],notas[col])
+        }
+    }
+    return suspensos
+}
+function mostrarSuspensas() {
+    let contador = 0;
     let html = "";
+    
     for (let fila = 0; fila < alumnos.length; fila++) {
-        html = "<h2>"+alumnos[fila][0]+"</h2>"
+        const suspensos = obtenerSuspensos(alumnos[fila][1]);
+        if (suspensos.length > 0) {
+            contador++
+            html += "<h2>"+alumnos[fila][0]+"</h2>"
+            html += "<ul>"
+            for (let col = 0;col < suspensos.length; col++) {
+                html += "<li>"+suspensos[col][0]+": "+suspensos[col][1]+"";
+            }
+            html += "</ul>"
+        }
+    }
+    if (contador === 0) {
+        html = "<p>Ningún alumno tiene asignaturas suspensas</p>"
+    }
+    document.getElementById("suspensos").innerHTML = html;
+}
+
+function calcularMaximos() {
+    const resultado = [];
+    for (let col = 0; col < asignaturas.length; col++) {
+        let maximo = 0;
+        let mejoresAlumnos = [];
+        for (let fila = 0; fila < alumnos.length; fila++) {
+            let nota = alumnos[fila][1][col];
+            if (nota > maxima) {
+                maximo = nota;
+                mejoresAlumnos = [alumnos[fila][0]]
+            }
+        }
     }
 }
