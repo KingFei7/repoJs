@@ -42,6 +42,7 @@ function iniciar() {
     
     mostrarTabla();
     mostrarAprobados();
+    mostrarSuspensas();
 }
 
 function calcularMedia(notas) {
@@ -121,7 +122,7 @@ function mostrarSuspensas() {
             html += "<h2>"+alumnos[fila][0]+"</h2>"
             html += "<ul>"
             for (let col = 0;col < suspensos.length; col++) {
-                html += "<li>"+suspensos[col][0]+": "+suspensos[col][1]+"";
+                html += "<li>"+suspensos[col][0]+": "+suspensos[col][1].toFixed(1)+"";
             }
             html += "</ul>"
         }
@@ -142,7 +143,30 @@ function calcularMaximos() {
             if (nota > maxima) {
                 maximo = nota;
                 mejoresAlumnos = [alumnos[fila][0]]
+            } else if (nota === maxima) {
+                mejoresAlumnos.push(alumnos[fila][0]);
             }
         }
+        resultado.push([asignaturas[col],maximo,mejoresAlumnos])
     }
+    return resultado;
+}
+
+function mostrarMaximos() {
+    const maximos = calcularMaximos();
+    let html = '<table border="1">';
+    html += "<tr>";
+    html += "<th>Asignatura</th>";
+    html += "<th>Nota máxima</th>";
+    html += "<th>Alumnos</th>";
+    html += "</tr>";
+    for (let i = 0; i < maximos.length; i++) {
+        html += "<tr>";
+        html += "<td>"+maximos[i][0]+"</td>";
+        html += "<td>"+maximos[i][1].toFixed(1)+"</td>";
+        html += "<td>"+maximos[i][2].join(", ")+"</td>";
+        html += "</tr>";        
+    }
+    html += "</table>"
+    document.getElementById("maximos").innerHTML = html;
 }
