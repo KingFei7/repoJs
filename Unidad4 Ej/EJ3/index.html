@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="./js/codigo.js"></script>
+    
+</head>
+<body>
+    <h1>Ejercicio 3: Gestión de contactos</h1>
+    <section>
+
+        <h2>Nuevo contacto</h2>
+
+        <label for="nombre">Nombre:</label>
+        <input id="nombre" type="text">
+
+        <label for="apellidos">Apellidos:</label>
+        <input id="apellidos" type="text">
+
+        <label for="movil">Móvil:</label>
+        <input id="movil" type="tel">
+
+        <label for="email">Email:</label>
+        <input id="email" type="email">
+        
+        <label for="ciudad">Ciudad:</label>
+        <input type="text" id="ciudad">
+
+        <button type="button" id="btnAgregar">
+            Añadir contacto
+        </button>
+
+        <p id="mensajeAlta"></p>
+    </section>
+
+    <section>
+        <h2>Buscar o eliminar contacto</h2>
+
+        <label for="movilBusqueda">Número de móvil</label>
+        <input type="tel" id="movilBusqueda">
+
+        <button type="button" id="btnBuscar">
+            Buscar
+        </button>
+
+        <button type="button" id="btnEliminar" class="eliminar">
+            Eliminar
+        </button>
+
+        <div id="resultadoBusqueda"></div>
+
+    </section>
+
+    <section>
+
+        <h2>Listado de contactos</h2>
+
+        <button type="button" id="btnMostrar">
+            Mostrar contactos
+        </button>
+
+        <button type="button" id="btnOrdenarNombre">
+            Ordenar por nombre
+        </button>
+
+        <button type="button">
+            Ordenar por apellidos
+        </button>
+
+        <div id="listado"></div>
+    </section>
+</body>
+</html>

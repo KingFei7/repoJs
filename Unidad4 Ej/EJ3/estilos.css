@@ -1,0 +1,130 @@
+
+/* Estilos generales de la página */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333333;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Títulos */
+
+h1 {
+    text-align: center;
+    color: #24476b;
+}
+
+h2 {
+    color: #24476b;
+    margin-top: 0;
+}
+
+/* Secciones de la aplicación */
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+/* Etiquetas */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Campos de entrada */
+
+input {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+/* Botones */
+
+button {
+    background-color: #326ba8;
+    color: white;
+    padding: 10px 15px;
+    margin-top: 10px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #24476b;
+}
+
+/* Botón de eliminar */
+
+.eliminar {
+    background-color: #c0392b;
+}
+
+.eliminar:hover {
+    background-color: #922b21;
+}
+
+/* Tabla de contactos */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #326ba8;
+    color: white;
+}
+
+th, td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: #f0f4f8;
+}
+
+tr:hover {
+    background-color: #e2eaf3;
+}
+
+/* Zonas de resultados */
+
+#mensajeAlta,
+#resultadoBusqueda,
+#listado {
+    margin-top: 15px;
+}
+
+/* Mensajes de confirmación y error */
+
+.correcto {
+    color: green;
+    font-weight: bold;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+}
