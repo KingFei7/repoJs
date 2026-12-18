@@ -27,7 +27,7 @@ function mostrarPersonas() {
 
     listado.textContent = ""; 
     
-    for (const persona of personas) {
+    for (const persona of personas) { 
 
         const parrafo = document.createElement("p");
 
