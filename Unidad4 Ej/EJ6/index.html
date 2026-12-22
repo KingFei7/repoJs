@@ -1,0 +1,43 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Gestión de personas</title> 
+    <link rel="stylesheet" href="estilos.css"> 
+    <script src="./js/persona.js" defer></script>
+    <script src="./js/trabajador.js" defer></script> 
+    <script src="./js/principal.js" defer></script> 
+</head> 
+<body> 
+    
+    <h1>Gestión de personas y trabajadores</h1>
+
+    <h2>Listado de personas</h2>
+
+    <button type="button" onclick="mostrarPersonas()">
+        Mostrar todas las personas
+    </button>
+
+    <button type="button" onclick="mostrarTrabajadores()">
+        Mostrar todas las personas
+    </button>
+
+    <div id="listadoPersonas"></div>
+
+    <h2>Aficiones</h2>
+
+    <button type="button" onclick="mostrarAficiones()">
+        Mostrar aficiones
+    </button>
+
+    <div id="resultadoAficiones"></div>
+
+    <h2>Comprobación de tipos</h2>
+
+    <button type="button" onclick="comprobarTipos()">
+        Comprobar tipos
+    </button>
+
+    <div id="resultadoTipos"></div>
+</body>

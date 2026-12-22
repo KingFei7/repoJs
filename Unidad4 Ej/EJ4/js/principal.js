@@ -56,7 +56,7 @@ function mostrarAficiones() {
 function agregarPersona() {
     const nombre = document.getElementById("nombre").value.trim();
     const apellidos = document.getElementById("apellidos").value.trim();
-    const edad = document.getElementById("edad").value.trim();
+    let edad = document.getElementById("edad").value.trim();
     const aficion = document.getElementById("aficion").value.trim();
 
     const mensaje = document.getElementById("mensajeAlta");
@@ -64,14 +64,42 @@ function agregarPersona() {
     if (nombre == "" || apellidos == "" || edad == "" || aficion == "") {
         mensaje.textContent = "Rellena todos los campos"
         mensaje.className = "error"
+        return;
     }
     
-    edad = Number(edad)
+    const edadDef = Number(edad)
 
     if (!Number.isInteger(edad) || edad < 0) {
         mensaje.textContent = "La edad debe ser un número entero y positivo"
-        mensaje.className = "error"
+        mensaje.className = "error";
+        return;
     }
 
+    const NuevaPersona = new Persona (nombre, apellidos, edadDef, aficion);
+
+    personas.push(NuevaPersona)
+
+    mensaje.textContent = "Persona registrada correctamente.";
+    mensaje.className = "correcto";
+
+    mostrarPersonas();
+    mostrarAficiones();
+}
+
+function comprobarPrototipos() {
+    const resultado = document.getElementById("resultadoPrototipos");
+    const mismoMetodo =
+        personas[0].imprimirDatos === personas[1].imprimirDatos;
+    const mismoPrototipo =
+        Object.getPrototypeOf(personas[0]) === Persona.prototype;
     
+    resultado.textContent = "";
+
+    const parrafo1 = document.createElement("p");
+    parrafo1.textContent = `¿Comparten el mismo método? ${mismoMetodo}`
+    resultado.appendChild(parrafo1)
+
+    const parrafo2 = document.createElement("p");
+    parrafo2.textContent  =  `¿El prototipo es Persona.prototype? ${mismoPrototipo}` 
+    resultado.appendChild(parrafo2);
 }
